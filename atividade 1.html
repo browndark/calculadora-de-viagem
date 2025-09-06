@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Desempenho de Vendas</title>
+</head>
+<body>
+  <h2>Verificador de Desempenho de Vendas</h2>
+  <label>Nome do Vendedor: <input type="text" id="nome"></label><br><br>
+  <label>Total Vendido (R$): <input type="number" id="vendido"></label><br><br>
+  <label>Meta de Vendas (R$): <input type="number" id="meta"></label><br><br>
+  <label>Percentual de Comissão (%): <input type="number" id="comissao"></label><br><br>
+  <button onclick="verificar()">Verificar Desempenho</button>
+
+  <h3>Resultado:</h3>
+  <p id="res"></p>
+
+  <script>
+    function verificar() {
+      let nome = document.getElementById("nome").value;
+      let vendido = Number(document.getElementById("vendido").value);
+      let meta = Number(document.getElementById("meta").value);
+      let perc = Number(document.getElementById("comissao").value);
+
+      let situacao = vendido >= meta ? "Atingida!" : "Não Atingida";
+      let comissao = vendido * (perc / 100);
+      let falta = meta - vendido;
+
+      let msg = `Relatório de Desempenho de ${nome}:<br>` +
+                `Situação da Meta: ${situacao}<br>` +
+                `Valor da Comissão a Receber: R$ ${comissao.toFixed(2)}`;
+
+      if (vendido < meta) {
+        msg += `<br>Faltou R$ ${falta.toFixed(2)} para atingir a meta.`;
+      }
+
+      document.getElementById("res").innerHTML = msg;
+    }
+  </script>
+</body>
+</html>
